@@ -1,0 +1,8 @@
+CineSuggest dual-subject package
+--------------------------------
+1. AWT / C# project: open CineSuggest\CineSuggest.sln in Visual Studio 2022.
+2. Java project: open CineSuggestJava as a Maven project in IntelliJ IDEA / Eclipse / VS Code.
+3. Read README-JAVA-INTEGRATION.md for full instructions.
+
+Important: the ASP.NET API backend must be running before the Java app can retrieve data.
+This package does not bypass Windows Smart App Control or other application-control policies.
