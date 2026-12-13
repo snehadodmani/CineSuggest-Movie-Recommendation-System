@@ -1,0 +1,35 @@
+@model MovieCardVm
+@{
+    var m = Model.Movie;
+    var remove = ViewData["Remove"] is true;
+}
+<article class="mcard">
+    <a class="poster" asp-controller="Movies" asp-action="Details" asp-route-id="@m.MovieId" style="@m.PosterBg()">
+        @if (!string.IsNullOrWhiteSpace(m.PosterUrl))
+        {
+            <img src="@m.PosterUrl" alt="" loading="lazy" onerror="this.remove()" />
+        }
+        <span class="poster-title">@m.Title</span>
+        <span class="poster-year">@m.ReleaseYear</span>
+    </a>
+    <button type="button" class="wl-btn @(Model.InWatchlist ? "on" : "")" data-watch="@m.MovieId" data-remove="@(remove ? "1" : null)"
+            aria-label="Save to watchlist" title="Save to watchlist">
+        <i class="bi @(Model.InWatchlist ? "bi-bookmark-heart-fill" : "bi-bookmark-heart")"></i>
+    </button>
+    @if (Model.Match.HasValue)
+    {
+        <span class="match-badge">@(Model.Match)% match</span>
+    }
+    <div class="mcard-body">
+        <a class="mtitle" asp-controller="Movies" asp-action="Details" asp-route-id="@m.MovieId">@m.Title</a>
+        <div class="mmeta">
+            <span>@m.Language</span>
+            <span>@m.ReleaseYear</span>
+            <span class="mrate"><i class="bi bi-star-fill"></i> @m.AverageRating.ToString("0.0")</span>
+        </div>
+        @if (Model.Reasons.Any())
+        {
+            <p class="mreason">Because you like @string.Join(" and ", Model.Reasons)</p>
+        }
+    </div>
+</article>

@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "No access"; }
+<div class="container page">
+    <div class="empty">
+        <i class="bi bi-shield-lock"></i>
+        <h3>You don't have access to that page</h3>
+        <p>This area is for administrators. Sign in with an admin account to continue.</p>
+        <a class="btn btn-accent" asp-controller="Home" asp-action="Index">Back to home</a>
+    </div>
+</div>

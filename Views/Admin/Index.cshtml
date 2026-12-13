@@ -1,0 +1,61 @@
+@model AdminDashVm
+@{
+    ViewData["Title"] = "Admin overview";
+    var maxGenre = Model.GenreBars.Any() ? Model.GenreBars.Max(g => g.Count) : 1;
+}
+<div class="container page">
+    <div class="page-head"><h1>Admin</h1><p>A snapshot of the library and its audience.</p></div>
+    <partial name="_AdminNav" />
+
+    <div class="stat-row">
+        <div class="stat"><span class="stat-num">@Model.Users</span><span class="stat-lbl">registered users</span></div>
+        <div class="stat"><span class="stat-num">@Model.Movies</span><span class="stat-lbl">movies</span></div>
+        <div class="stat"><span class="stat-num">@Model.Ratings</span><span class="stat-lbl">user ratings</span></div>
+        <div class="stat"><span class="stat-num">@Model.WatchlistItems</span><span class="stat-lbl">watchlist saves</span></div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="panel">
+                <h3>Films per genre</h3>
+                @foreach (var g in Model.GenreBars)
+                {
+                    <div class="bar-row">
+                        <span class="bar-name">@g.Name</span>
+                        <span class="bar-track"><span class="bar-fill" style="width:@(g.Count * 100 / maxGenre)%"></span></span>
+                        <span class="bar-val">@g.Count</span>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel">
+                <h3>Most saved to watchlists</h3>
+                @if (!Model.MostSaved.Any()) { <p class="text-muted mb-0">No one has saved a film yet.</p> }
+                @foreach (var s in Model.MostSaved)
+                {
+                    <div class="list-row"><span>@s.Name</span><span class="text-muted">@s.Count @(s.Count == 1 ? "save" : "saves")</span></div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel">
+                <h3>Top rated films</h3>
+                @foreach (var m in Model.TopRated)
+                {
+                    <div class="list-row"><a asp-controller="Movies" asp-action="Details" asp-route-id="@m.MovieId">@m.Title</a><span class="mrate"><i class="bi bi-star-fill"></i> @m.AverageRating.ToString("0.0")</span></div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="panel">
+                <h3>Recent ratings</h3>
+                @if (!Model.RecentRatings.Any()) { <p class="text-muted mb-0">Ratings from users will appear here.</p> }
+                @foreach (var r in Model.RecentRatings)
+                {
+                    <div class="list-row"><span>@r.User.FullName rated <strong>@r.Movie.Title</strong></span><span class="mrate">@r.Rating <i class="bi bi-star-fill"></i></span></div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

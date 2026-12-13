@@ -1,0 +1,61 @@
+@model DashboardVm
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<div class="container page">
+    <div class="page-head">
+        <h1>Hello, @Model.Name.Split(' ')[0]</h1>
+        <p>Here's what's new for you.</p>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat"><span class="stat-num">@Model.RatedCount</span><span class="stat-lbl">films rated</span></div>
+        <div class="stat"><span class="stat-num">@Model.WatchlistCount</span><span class="stat-lbl">on your watchlist</span></div>
+        <div class="stat wide">
+            <span class="stat-lbl">Your tastes</span>
+            @if (Model.Genres.Any() || Model.Languages.Any())
+            {
+                <div class="chips static mt-2">
+                    @foreach (var g in Model.Genres) { <span class="tag">@g</span> }
+                    @foreach (var l in Model.Languages) { <span class="tag alt">@l</span> }
+                </div>
+            }
+            else
+            {
+                <span class="text-muted">Nothing chosen yet.</span>
+            }
+            <a class="small mt-2 d-inline-block" asp-action="Preferences">Edit my tastes</a>
+        </div>
+    </div>
+
+    <div class="sec-head mt-5">
+        <h2>Top picks for you</h2>
+        <a asp-controller="Recommendations" asp-action="Index">See all picks</a>
+    </div>
+    @if (Model.Picks.Any())
+    {
+        <div class="movie-grid">
+            @foreach (var c in Model.Picks) { <partial name="_MovieCard" model="c" /> }
+        </div>
+    }
+    else
+    {
+        <div class="empty">
+            <i class="bi bi-sliders"></i>
+            <h3>Tell us what you like</h3>
+            <p>Choose your genres and languages to get ranked picks.</p>
+            <a class="btn btn-accent" asp-action="Preferences">Choose my tastes</a>
+        </div>
+    }
+
+    @if (Model.Recent.Any())
+    {
+        <div class="sec-head mt-5">
+            <h2>Recently saved</h2>
+            <a asp-controller="Watchlist" asp-action="Index">Open watchlist</a>
+        </div>
+        <div class="movie-grid">
+            @foreach (var c in Model.Recent) { <partial name="_MovieCard" model="c" /> }
+        </div>
+    }
+</div>

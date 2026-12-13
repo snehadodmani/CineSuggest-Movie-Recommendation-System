@@ -1,0 +1,10 @@
+@{
+    var a = (ViewContext.RouteData.Values["action"] ?? "").ToString();
+    string Cls(params string[] names) => names.Contains(a) ? "active" : "";
+}
+<div class="admin-tabs">
+    <a class="@Cls("Index")" asp-controller="Admin" asp-action="Index"><i class="bi bi-speedometer2"></i> Overview</a>
+    <a class="@Cls("Movies","CreateMovie","EditMovie")" asp-controller="Admin" asp-action="Movies"><i class="bi bi-film"></i> Movies</a>
+    <a class="@Cls("Categories")" asp-controller="Admin" asp-action="Categories"><i class="bi bi-tags"></i> Categories</a>
+    <a class="@Cls("Users")" asp-controller="Admin" asp-action="Users"><i class="bi bi-people"></i> Users</a>
+</div>

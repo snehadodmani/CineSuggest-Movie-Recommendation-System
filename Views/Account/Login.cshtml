@@ -1,0 +1,37 @@
+@model LoginVm
+@{
+    ViewData["Title"] = "Sign in";
+}
+<div class="container auth-wrap">
+    <div class="auth-card">
+        <h1>Sign in</h1>
+        <p class="auth-sub">Pick up where you left off.</p>
+
+        <form asp-action="Login" method="post" novalidate>
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" autocomplete="email" autofocus />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+            <div class="form-check mb-4">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+            <button class="btn btn-accent w-100" type="submit">Sign in</button>
+        </form>
+
+        <p class="auth-alt">New here? <a asp-action="Register">Create a free account</a></p>
+        <div class="demo-box">
+            <strong>Demo accounts</strong>
+            <div>Member: user@cinesuggest.com / User@123</div>
+            <div>Admin: admin@cinesuggest.com / Admin@123</div>
+        </div>
+    </div>
+</div>

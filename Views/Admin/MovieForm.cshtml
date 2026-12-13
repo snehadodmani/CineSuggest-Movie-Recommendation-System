@@ -1,0 +1,67 @@
+@model MovieFormVm
+@{
+    var editing = Model.MovieId > 0;
+    ViewData["Title"] = editing ? "Edit movie" : "Add movie";
+}
+<div class="container page" style="max-width:860px">
+    <div class="page-head"><h1>@(editing ? "Edit movie" : "Add a movie")</h1></div>
+    <partial name="_AdminNav" />
+
+    <form asp-action="@(editing ? "EditMovie" : "CreateMovie")" method="post" class="panel" novalidate>
+        <input type="hidden" asp-for="MovieId" />
+        <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="field-error"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ReleaseYear" class="form-label"></label>
+                <input asp-for="ReleaseYear" type="number" class="form-control" />
+                <span asp-validation-for="ReleaseYear" class="field-error"></span>
+            </div>
+            <div class="col-md-8">
+                <label asp-for="Genre" class="form-label">Genres (comma separated)</label>
+                <input asp-for="Genre" class="form-control" id="genreInput" placeholder="Sci-Fi, Action" />
+                <span asp-validation-for="Genre" class="field-error"></span>
+                <div class="chips static mt-2" id="genrePicks">
+                    @foreach (var g in Model.KnownGenres) { <button type="button" class="tag pick" data-genre="@g">@g</button> }
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Language" class="form-label"></label>
+                <input asp-for="Language" class="form-control" list="langs" />
+                <datalist id="langs">
+                    @foreach (var l in Model.KnownLanguages) { <option value="@l"></option> }
+                </datalist>
+                <span asp-validation-for="Language" class="field-error"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="PosterUrl" class="form-label"></label>
+                <input asp-for="PosterUrl" class="form-control" placeholder="https://" />
+                <span asp-validation-for="PosterUrl" class="field-error"></span>
+                <div class="form-text">Leave empty to use a still from the trailer, or a colour poster if there is no trailer.</div>
+            </div>
+            <div class="col-12">
+                <label asp-for="TrailerUrl" class="form-label"></label>
+                <input asp-for="TrailerUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+                <span asp-validation-for="TrailerUrl" class="field-error"></span>
+                <div class="form-text">Paste any YouTube link. The trailer plays on the movie page.</div>
+            </div>
+        </div>
+        <div class="d-flex gap-2 mt-4">
+            <button class="btn btn-accent" type="submit">@(editing ? "Save changes" : "Add movie")</button>
+            <a class="btn btn-quiet" asp-action="Movies">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>CS.initGenrePicker();</script>
+}

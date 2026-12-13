@@ -1,0 +1,31 @@
+@model List<MovieCardVm>
+@{
+    ViewData["Title"] = "Watchlist";
+    ViewData["Remove"] = true;
+}
+<div class="container page">
+    <div class="page-head">
+        <h1>Your watchlist</h1>
+        <p>Films you've saved for later. Select the bookmark on a poster to remove it.</p>
+    </div>
+    <div id="watchGrid">
+    @if (!Model.Any())
+    {
+        <div class="empty">
+            <i class="bi bi-bookmark-heart"></i>
+            <h3>Your watchlist is empty</h3>
+            <p>Save films from the library or your picks and they'll collect here.</p>
+            <a class="btn btn-accent" asp-controller="Movies" asp-action="Index">Browse films</a>
+        </div>
+    }
+    else
+    {
+        <div class="movie-grid">
+            @foreach (var c in Model)
+            {
+                <partial name="_MovieCard" model="c" view-data="ViewData" />
+            }
+        </div>
+    }
+    </div>
+</div>

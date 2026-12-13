@@ -1,0 +1,40 @@
+@model TasteVm
+<form action="@Model.Url" method="@Model.Method" class="@Model.Css taste">
+    @if (Model.Method == "post")
+    {
+        @Html.AntiForgeryToken()
+    }
+    @if (!string.IsNullOrEmpty(Model.Title))
+    {
+        <h2 class="taste-title">@Model.Title</h2>
+    }
+    <fieldset>
+        <legend class="taste-label">Genres you enjoy</legend>
+        <div class="chips">
+            @foreach (var g in Model.AllGenres)
+            {
+                <label class="chip"><input type="checkbox" name="genres" value="@g" checked="@Model.SelGenres.Contains(g)" /><span>@g</span></label>
+            }
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend class="taste-label">Languages</legend>
+        <div class="chips">
+            @foreach (var l in Model.AllLanguages)
+            {
+                <label class="chip"><input type="checkbox" name="languages" value="@l" checked="@Model.SelLanguages.Contains(l)" /><span>@l</span></label>
+            }
+        </div>
+    </fieldset>
+    @if (Model.ShowRating)
+    {
+        <div class="rating-row">
+            <label class="taste-label m-0" for="minRating">Minimum rating</label>
+            <input type="range" id="minRating" name="minRating" min="0" max="4.5" step="0.5" value="@Model.MinRating"
+                   oninput="this.nextElementSibling.textContent = this.value == 0 ? 'Any' : this.value + ' and up'" />
+            <output>@(Model.MinRating == 0 ? "Any" : Model.MinRating + " and up")</output>
+        </div>
+    }
+    <div class="ticket-perf"></div>
+    <button type="submit" class="btn btn-accent w-100">@Model.Submit</button>
+</form>

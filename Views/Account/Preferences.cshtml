@@ -1,0 +1,11 @@
+@model TasteVm
+@{
+    ViewData["Title"] = "My tastes";
+}
+<div class="container page" style="max-width:860px">
+    <div class="page-head">
+        <h1>My tastes</h1>
+        <p>Choose everything you enjoy. We'll use it to rank films on your Picks page and dashboard.</p>
+    </div>
+    <partial name="_TastePicker" model="Model" />
+</div>

@@ -1,0 +1,42 @@
+@model BrowseVm
+@{
+    ViewData["Title"] = "Discover films";
+}
+<div class="container page">
+    <div class="page-head">
+        <h1>Discover films</h1>
+        <p>Search by title or narrow the library by genre, language and year. Results update as you type.</p>
+    </div>
+
+    <form id="filterForm" class="filters" method="get" asp-action="Index">
+        <div class="search-field">
+            <i class="bi bi-search"></i>
+            <input type="search" name="q" value="@Model.Q" placeholder="Search by title" autocomplete="off" aria-label="Search by title" />
+        </div>
+        <select name="genre" class="form-select" aria-label="Genre">
+            <option value="">All genres</option>
+            @foreach (var g in Model.Genres) { <option value="@g" selected="@(g == Model.Genre)">@g</option> }
+        </select>
+        <select name="language" class="form-select" aria-label="Language">
+            <option value="">All languages</option>
+            @foreach (var l in Model.Languages) { <option value="@l" selected="@(l == Model.Language)">@l</option> }
+        </select>
+        <select name="year" class="form-select" aria-label="Release year">
+            <option value="">Any year</option>
+            @foreach (var y in Model.Years) { <option value="@y" selected="@(y == Model.Year)">@y</option> }
+        </select>
+        <select name="sort" class="form-select" aria-label="Sort by">
+            <option value="rating" selected="@(Model.Sort == "rating")">Highest rated</option>
+            <option value="popular" selected="@(Model.Sort == "popular")">Most rated</option>
+            <option value="year" selected="@(Model.Sort == "year")">Newest first</option>
+            <option value="title" selected="@(Model.Sort == "title")">A to Z</option>
+        </select>
+    </form>
+
+    <p class="results-line"><span id="resultCount">@Model.Cards.Count</span> films</p>
+    <div id="gridHost" data-url="@Url.Action("Grid")"><partial name="_MovieGrid" model="Model.Cards" /></div>
+</div>
+
+@section Scripts {
+    <script>CS.initBrowse();</script>
+}

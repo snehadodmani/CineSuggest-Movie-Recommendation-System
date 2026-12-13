@@ -1,0 +1,61 @@
+@model RecommendVm
+@{
+    ViewData["Title"] = "Picks for you";
+}
+<div class="container page">
+    <div class="page-head">
+        <h1>Picks for you</h1>
+        <p>Each film is scored out of 100: 40 for genre, 30 for language and 30 for its average rating.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4 col-xl-3">
+            <div class="sticky-side">
+                <partial name="_TastePicker" model="Model.Taste" />
+                @if (Model.CanSave)
+                {
+                    <form asp-controller="Account" asp-action="Preferences" method="post" class="mt-3">
+                        @foreach (var g in Model.Genres) { <input type="hidden" name="genres" value="@g" /> }
+                        @foreach (var l in Model.Languages) { <input type="hidden" name="languages" value="@l" /> }
+                        <button class="btn btn-quiet w-100" type="submit"><i class="bi bi-bookmark-star me-1"></i>Save these as my tastes</button>
+                    </form>
+                }
+                else if (!User.Identity.IsAuthenticated)
+                {
+                    <p class="side-note"><a asp-controller="Account" asp-action="Register">Create a free account</a> to save your tastes and rate films.</p>
+                }
+            </div>
+        </div>
+        <div class="col-lg-8 col-xl-9">
+            @if (!Model.Searched)
+            {
+                <div class="empty">
+                    <i class="bi bi-hand-index-thumb"></i>
+                    <h3>Choose at least one genre or language</h3>
+                    <p>Pick what you like on the left and your ranked list appears here.</p>
+                </div>
+            }
+            else if (!Model.Results.Any())
+            {
+                <div class="empty">
+                    <i class="bi bi-emoji-neutral"></i>
+                    <h3>Nothing scores high enough yet</h3>
+                    <p>Lower the minimum rating or add another genre or language.</p>
+                </div>
+            }
+            else
+            {
+                <p class="results-line">
+                    @Model.Results.Count picks
+                    @if (Model.UsingSaved) { <span>from your saved tastes</span> }
+                </p>
+                <div class="movie-grid">
+                    @foreach (var c in Model.Results)
+                    {
+                        <partial name="_MovieCard" model="c" />
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+@model List<NamedCount>
+@{
+    ViewData["Title"] = "Categories";
+}
+<div class="container page">
+    <div class="page-head"><h1>Categories</h1><p>Rename a genre to update it on every movie. Renaming to an existing name merges the two.</p></div>
+    <partial name="_AdminNav" />
+    <div class="table-wrap">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Genre</th><th>Films</th><th style="width:45%">Rename</th></tr></thead>
+            <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@c.Name</td>
+                    <td>@c.Count</td>
+                    <td>
+                        <form asp-action="RenameCategory" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="oldName" value="@c.Name" />
+                            <input type="text" name="newName" class="form-control form-control-sm" placeholder="New name" aria-label="New name for @c.Name" />
+                            <button class="btn btn-quiet btn-sm" type="submit">Rename</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <p class="side-note mt-3">To create a new category, add it to a movie's genre list.</p>
+</div>

@@ -1,0 +1,107 @@
+@model MovieDetailsVm
+@{
+    var m = Model.Card.Movie;
+    ViewData["Title"] = m.Title;
+    var ytSearch = "https://www.youtube.com/results?search_query=" + Uri.EscapeDataString($"{m.Title} {m.ReleaseYear} official trailer");
+}
+<section class="detail-hero" style="--h:@(UiExt.Hue(m.Title))">
+    <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-8 col-sm-5 col-md-4 col-lg-3">
+                <div class="poster poster-lg" style="@m.PosterBg()">
+                    @if (!string.IsNullOrWhiteSpace(m.PosterUrl))
+                    {
+                        <img src="@m.PosterUrl" alt="Poster for @m.Title" onerror="this.remove()" />
+                    }
+                    <span class="poster-title">@m.Title</span>
+                    <span class="poster-year">@m.ReleaseYear</span>
+                </div>
+            </div>
+            <div class="col-md-8 col-lg-9">
+                <h1 class="detail-title">@m.Title</h1>
+                <div class="detail-meta">
+                    <span>@m.ReleaseYear</span>
+                    <span>@m.Language</span>
+                </div>
+                <div class="chips static mb-3">
+                    @foreach (var g in m.GenreList)
+                    {
+                        <a class="tag" asp-controller="Movies" asp-action="Index" asp-route-genre="@g">@g</a>
+                    }
+                </div>
+                <p class="detail-desc">@m.Description</p>
+
+                <div class="rating-block">
+                    <div class="avg">
+                        <span class="avg-num" id="avgRating">@m.AverageRating.ToString("0.0")</span>
+                        <span class="avg-of">out of 5</span>
+                        <span class="avg-count"><span id="ratingCount">@m.RatingCount</span> ratings</span>
+                    </div>
+                    <div>
+                        <div class="rate-label" id="rateLabel">@(Model.Card.UserRating > 0 ? "Your rating" : "Rate this film")</div>
+                        <div class="stars" data-movie="@m.MovieId" data-value="@Model.Card.UserRating" role="group" aria-label="Rate this film from 1 to 5">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <button type="button" data-v="@i" aria-label="@i out of 5"><i class="bi bi-star-fill"></i></button>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="button" class="btn @(Model.Card.InWatchlist ? "btn-accent" : "btn-quiet") wl-wide" data-watch="@m.MovieId">
+                        <i class="bi @(Model.Card.InWatchlist ? "bi-bookmark-heart-fill" : "bi-bookmark-heart") me-1"></i>
+                        <span data-watch-label>@(Model.Card.InWatchlist ? "On your watchlist" : "Add to watchlist")</span>
+                    </button>
+                    <a class="btn btn-quiet" asp-controller="Recommendations" asp-action="Index" asp-route-genres="@m.GenreList.FirstOrDefault()" asp-route-languages="@m.Language">Find more like this</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="block pb-0">
+    <div class="container">
+        <div class="sec-head">
+            <h2>Trailer</h2>
+            <a href="@ytSearch" target="_blank" rel="noopener">Search on YouTube</a>
+        </div>
+        @if (!string.IsNullOrEmpty(m.TrailerId))
+        {
+            <div class="trailer-box" data-id="@m.TrailerId" role="button" tabindex="0" aria-label="Play the trailer for @m.Title"
+                 style="background-image:url(https://img.youtube.com/vi/@(m.TrailerId)/maxresdefault.jpg)">
+                <span class="play"><i class="bi bi-play-fill"></i></span>
+            </div>
+        }
+        else
+        {
+            <div class="trailer-missing">
+                <i class="bi bi-youtube"></i>
+                <div>
+                    <h3>Watch the official trailer</h3>
+                    <p>It opens on YouTube in a new tab.</p>
+                </div>
+                <a class="btn btn-accent" href="@ytSearch" target="_blank" rel="noopener">Open on YouTube</a>
+            </div>
+        }
+    </div>
+</section>
+
+@if (Model.Similar.Any())
+{
+    <section class="block">
+        <div class="container">
+            <div class="sec-head"><h2>More like this</h2></div>
+            <div class="movie-grid">
+                @foreach (var c in Model.Similar)
+                {
+                    <partial name="_MovieCard" model="c" />
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@section Scripts {
+    <script>CS.initDetails();</script>
+}
